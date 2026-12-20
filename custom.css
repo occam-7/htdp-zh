@@ -62,16 +62,27 @@ table.figtable pre.code, table.figtable code.r {
 table.figtable img { max-width: 100%; height: auto; }
 .maincolumn img { max-width: 100%; height: auto; }
 
-/* 原站没有灰底注记框，注记按正文段落排版 */
+/* 原站边注（refcolumn/refcontent）：右侧浮动灰底框 */
 aside.note {
   display: block;
-  border: 0;
-  background: transparent;
-  margin: 0 0 1em 0;
-  padding: 0;
-  font-size: 100%;
+  float: right;
+  clear: none;
+  width: 50%;
+  margin: 1.2rem 2rem 0.8rem 1rem;
+  padding: 0.5em 1em 0.5em 0.75em;
+  background: hsl(60, 29%, 94%);
+  border: 1px solid #ccb;
+  border-left: 0.4rem solid #ccb;
+  text-align: left;
 }
-aside.note p { margin: 0 0 1em 0; }
+aside.note p { margin: 0; font-family: "Fira", sans-serif; font-size: 1rem; line-height: 1.6; }
+aside.note p + p { margin-top: 1em; }
+@media all and (min-width: 1340px) {
+  aside.note { margin: 0 -22.5rem 1rem 0; clear: right; width: 18rem; }
+}
+@media all and (max-width: 600px) {
+  aside.note { margin-left: 0; margin-right: 0; }
+}
 
 .figref { color: #07A; }
 
