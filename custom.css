@@ -20,6 +20,7 @@ pre.code {
 pre.code img { vertical-align: 0; margin: -3px; }
 pre.code .RktPn, code.r .RktPn { color: #843c24; }
 pre.code .RktSym, code.r .RktSym { color: #07A; }
+pre.code .RktVar, code.r .RktVar { color: #444; }
 pre.code .RktVal, code.r .RktVal { color: #228b22; }
 pre.code .RktCmt, code.r .RktCmt { color: #c2741f; }
 pre.code .RktStxLink, code.r .RktStxLink { color: #07A; font-weight: 400; }
