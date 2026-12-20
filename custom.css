@@ -44,6 +44,9 @@ figure.fig figcaption {
 }
 table.figtable { margin: 1em; border-collapse: collapse; table-layout: auto; display: block; width: fit-content; max-width: 100%; overflow-x: auto; }
 table.figtable td { padding: 0 0.4em; vertical-align: top; }
+table.figtable.frac td { padding: 0; line-height: 1.4; }
+table.figtable.frac img { vertical-align: 0; margin: -3px; }
+table.figtable.frac tr:first-child td { border-bottom: 1px solid black; }
 table.figtable td:empty { width: 2.05em; padding: 0; }
 table.figtable pre.code, table.figtable code.r {
   font-family: "Fira-Mono", monospace;
