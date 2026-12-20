@@ -1,0 +1,48 @@
+
+body, .main {
+  font-family: "Times New Roman", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+}
+pre.code {
+  font-family: "DejaVu Sans Mono", "Noto Sans Mono", Menlo, Consolas, monospace;
+  font-size: 95%;
+  white-space: pre;
+  overflow-x: auto;
+  margin: 0.8em 0 0.8em 1.2em;
+  max-width: 100%;
+  line-height: 1.35;
+  tab-size: 4;
+}
+pre.code .RktPn, code.r .RktPn { color: #843c24; }
+pre.code .RktSym, code.r .RktSym { color: #262680; }
+pre.code .RktVal, code.r .RktVal { color: #228b22; }
+pre.code .RktCmt, code.r .RktCmt { color: #c2741f; }
+pre.code .RktStxLink, code.r .RktStxLink { color: black; font-weight: bold; }
+pre.code .RktRes { color: #0000af; }
+code.r { font-family: "DejaVu Sans Mono", "Noto Sans Mono", Menlo, Consolas, monospace; }
+table.figtable { margin: 1em auto; border-collapse: collapse; table-layout: fixed; width: 100%; max-width: 100%; }
+table.figtable td { padding: 0 0.4em; vertical-align: top; overflow: hidden; overflow-wrap: anywhere; }
+table.figtable code.r { display: block; white-space: pre; font-family: monospace; }
+figure.fig {
+  margin: 1.2em 0;
+  border: 1px solid #1818FF;
+  padding: 0.8em;
+  background: #fff;
+}
+figure.fig img { max-width: 100%; height: auto; }
+.maincolumn img { max-width: 100%; height: auto; }
+table.figtable img { max-width: 100%; height: auto; }
+figure.fig figcaption { font-size: 92%; margin-top: 0.5em; text-align: center; }
+aside.note {
+  border-left: 3px solid #bbb;
+  background: #f6f6f6;
+  margin: 1em 0;
+  padding: 0.4em 0.9em;
+  font-size: 95%;
+}
+div.center { text-align: center; }
+div.filebox { border: 1px solid #999; margin: 1em 0; }
+p.filetitle { background: #eee; margin: 0; padding: 0.25em 0.5em; font-weight: bold; }
+@media (max-width: 760px) {
+  .tocset { display: none; }
+  .maincolumn { margin-left: 0 !important; }
+}
