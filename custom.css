@@ -37,6 +37,14 @@ figure.fig {
   width: 100%;
 }
 figure.fig img { max-width: 100%; height: auto; }
+figure.fig pre.code {
+  margin: 1.18rem;
+  padding: 0;
+  border-left: none;
+  width: fit-content;
+  max-width: 100%;
+}
+figure.fig pre.code img { vertical-align: baseline; margin: 0; }
 figure.fig figcaption {
   font-size: 100%;
   margin: 0;
