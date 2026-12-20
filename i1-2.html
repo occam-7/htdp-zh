@@ -64,13 +64,13 @@
 <p>这个独立章节将 BSL 呈现为中学所熟悉的算术和代数语言的扩展。毕竟，计算始于这种简单的数学形式，我们应该理解这种数学与计算之间的联系。前三节介绍了 BSL 大部分内容的语法和语义。基于对 BSL 的这种新理解，第四节继续讨论错误。其余各节将这种理解扩展到完整语言；最后一节扩展了表达测试的工具。</p>
 <aside class="note"><p>程序员最终必须理解这些<strong>计算</strong>原理，但它们与<strong>设计</strong>原理是互补的。</p></aside><section class="SsectionLevel2" data-doc="ch068" id="ch068"><h2 class="heading">BSL 词汇<span class="button-group"><a class="heading-anchor" href="#ch068" title="链接到此处">🔗</a></span></h2><p>图 <span class="figref">39</span> 介绍并定义了 BSL 的基本词汇。它由字面常量（如数字或布尔值）、根据 BSL 具有含义的名字（如 <code class="r"><span class="RktStxLink">cond</span></code> 或 <code class="r"><span class="RktSym">+</span></code>）以及程序可以通过 <code class="r"><span class="RktStxLink">define</span></code> 或函数参数赋予含义的名字组成。</p>
 <figure class="fig">
-<figure class="fig">
+
 <p><code class="r"><span class="RktSym">name</span></code> 或 <code class="r"><span class="RktSym">variable</span></code> 是一个字符序列，不包含空格或以下字符之一：<code class="r">"</code> <code class="r">,</code> <code class="r">'</code> <code class="r"><span class="RktSym">`</span></code> <code class="r"><span class="RktPn">(</span></code> <code class="r"><span class="RktPn">)</span></code> <code class="r"><span class="RktPn">[</span></code> <code class="r"><span class="RktPn">]</span></code> <code class="r"><span class="RktPn">{</span></code> <code class="r"><span class="RktPn">}</span></code> <code class="r"><span class="RktSym">|</span></code> <code class="r"><span class="RktCmt">;</span></code> <code class="r"><span class="RktSym">#</span></code>：</p>
 <ul><li><p><code class="r"><span class="RktSym">primitive</span></code> 是 BSL 赋予含义的名字，例如 <code class="r"><span class="RktSym">+</span></code> 或 <code class="r"><span class="RktSym">sqrt</span></code>。</p></li><li><p><code class="r"><span class="RktSym">variable</span></code> 是没有预先赋予含义的名字。</p></li></ul>
 <p><code class="r"><span class="RktSym">value</span></code> 是以下之一：</p>
 <ul><li><p><code class="r"><span class="RktSym">number</span></code> 是以下之一：<code class="r"><span class="RktVal">1</span></code>、<code class="r"><span class="RktVal">-1</span></code>、<code class="r"><span class="RktVal">3/5</span></code>、<code class="r"><span class="RktVal">1.22</span></code>、<code class="r"><span class="RktVal">#i1.22</span></code> <code class="r"></code>、<code class="r"><span class="RktVal">0</span><span class="RktSym">+1i</span></code> 等。BSL 数字的语法很复杂，因为它涵盖了多种格式：正数和负数、分数和小数、精确数和不精确数、实数和复数、以 <code class="r"><span class="RktVal">10</span></code> 以外的进制表示的数字等。理解数字的精确表示法需要透彻理解语法和解析，这超出了本独立章节的范围。</p></li><li><p><code class="r"><span class="RktSym">Boolean</span></code> 是以下之一：<code class="r"><span class="RktSym">#true</span></code> 或 <code class="r"><span class="RktSym">#false</span></code>。</p></li><li><p><code class="r"><span class="RktSym">string</span></code> 是以下之一：<code class="r"><span class="RktVal">""</span></code>、<code class="r"><span class="RktVal">"he says \"hello world\" to you"</span></code>、<code class="r"><span class="RktVal">"doll"</span></code> 等。一般来说，它是由一对 <code class="r">"</code> 包围的字符序列。</p></li><li><p><code class="r"><span class="RktSym">image</span></code> 是 png、jpg、tiff 以及各种其他格式。我们有意省略精确的定义。</p></li></ul>
 <p>当我们想说“任何可能的值”时，我们使用 <code class="r"><span class="RktSym">v</span></code>、<code class="r"><span class="RktSym">v-1</span></code>、<code class="r"><span class="RktSym">v-2</span></code> 等。</p>
-</figure>
+
 <figcaption>图 39：BSL 核心词汇</figcaption>
 </figure>
 <p>每个解释都通过对其元素进行提示性列举来定义一个集合。尽管可以完整地指定这些集合，但我们认为在这里这样做是多余的，并相信你的直觉。只需记住，每个集合都可能包含一些额外的元素。</p></section><section class="SsectionLevel2" data-doc="ch069" id="ch069"><h2 class="heading">BSL 语法<span class="button-group"><a class="heading-anchor" href="#ch069" title="链接到此处">🔗</a></span></h2><p>图 <span class="figref">40</span> 展示了 BSL 语法的一大部分，与其他语言相比，它极其简单。至于 BSL 的表达能力，别被它的外表迷惑了。不过，第一项行动是讨论如何阅读这类语法。每一条带有 <code class="r"><span class="RktSym">=</span></code> 的规则都引入一个<em>语法范畴</em>；阅读 = 的最佳方式是读作“是其中之一”，| 读作“或”。无论在哪里看到三个点，都可以把点前面的内容想象成可以重复任意多次。例如，这意味着，<code class="r"><span class="RktSym">program</span></code> 要么是空，要么是 <code class="r"><span class="RktSym">def-expr</span></code> 的一次出现，要么是两次出现的序列，要么是三次、四次、五次，乃至任意多次。由于这个例子并不是特别有启发性，我们来看第二个语法范畴。它说 <code class="r"><span class="RktSym">def</span></code> 要么是</p>
@@ -113,7 +113,7 @@
 <p>解释为什么这些句子是合法的或非法的。判断合法的句子属于类别 <code class="r"><span class="RktSym">expr</span></code> 还是 <code class="r"><span class="RktSym">def</span></code>。</p>
 <p><strong>关于语法术语的说明</strong>复合句的组成部分有名称。我们已经非正式地介绍了其中一些名称。图 <span class="figref">41</span> 总结了这些惯例。</p>
 <figure class="fig">
-<figure class="fig">
+
 <pre class="code"><span class="RktCmt">; function application:</span>
 <span class="RktPn">(</span><span class="RktSym">function</span> <span class="RktSym">argument</span> <span class="RktSym">...</span> <span class="RktSym">argument</span><span class="RktPn">)</span>
 
@@ -129,7 +129,7 @@
 
 <span class="RktCmt">; cond clause</span>
 <span class="RktPn">[</span><span class="RktSym">condition</span> <span class="RktSym">answer</span><span class="RktPn">]</span></pre>
-</figure>
+
 <figcaption>图 41：语法命名惯例</figcaption>
 </figure>
 <p>除了图 <span class="figref">41</span> 中的术语之外，我们把定义的第二个组成部分称为<em>函数头</em>。相应地，表达式组成部分被称为<em>函数体</em>。把编程语言视为一种数学形式的人，用<em>左侧</em>表示函数头，用<em>右侧</em>表示函数体。有时你也会听到或读到把函数应用中的参数称为<em>实际参数</em>。<strong>结束</strong></p></section><section class="SsectionLevel2" data-doc="ch070" id="ch070"><h2 class="heading">BSL 含义<span class="button-group"><a class="heading-anchor" href="#ch070" title="链接到此处">🔗</a></span></h2><p>当你在键盘上按下回车键并要求 DrRacket 求值一个表达式时，它会使用算术和代数定律来得到一个<em>值</em>。对于目前所讨论的 BSL 变体，图 <span class="figref">39</span> 从语法上定义了什么是值——值的集合只是所有表达式的一个子集。该集合包括 <code class="r"><span class="RktSym">Boolean</span></code>、<code class="r"><span class="RktSym">String</span></code> 和 <code class="r"><span class="RktSym">Image</span></code>。</p>

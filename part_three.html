@@ -67,7 +67,7 @@
 <p>我们避免相似性的手段是“中级语言”特有的，简称 ISL。几乎所有其他编程语言都提供类似的手段；在面向对象语言中，你可能会发现额外的抽象机制。无论如何，这些机制都具有本章阐述的基本特征，因此这里解释的设计思想也适用于其他情境。</p>
 <aside class="note"><p>在 DrRacket 中，从“语言”菜单的“How to Design Programs”子菜单中选择“Intermediate Student”。</p></aside><section class="SsectionLevel3" data-doc="ch117" id="ch117"><h3 class="heading">14.1 函数中的相似性<span class="button-group"><a class="heading-anchor" href="#ch117" title="链接到此处">🔗</a></span></h3><p>设计诀窍决定函数的基本组织结构，因为模板是根据数据定义创建的，而不考虑函数的用途。因此，处理同种数据的函数看起来相似，这并不奇怪。</p>
 <figure class="fig">
-<figure class="fig">
+
 <table class="figtable"><tr><td><pre class="code"><span class="RktCmt">; Los -&gt; Boolean</span>
 <span class="RktCmt">; does l contain "dog"</span>
 <span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktPn">(</span><span class="RktSym">contains-dog?</span> <span class="RktSym">l</span><span class="RktPn">)</span>
@@ -89,7 +89,7 @@
                  <span class="RktVal">"cat"</span><span class="RktPn">)</span>
        <span class="RktPn">(</span><span class="RktSym">contains-cat?</span>
          <span class="RktPn">(</span><span class="RktSym">rest</span> <span class="RktSym">l</span><span class="RktPn">)</span><span class="RktPn">)</span><span class="RktPn">)</span><span class="RktPn">]</span><span class="RktPn">)</span><span class="RktPn">)</span></pre></td></tr></table>
-</figure>
+
 <figcaption>图 86：两个相似的函数</figcaption>
 </figure>
 <p>考虑图 <span class="figref">86</span> 中的两个函数，它们处理字符串列表并查找特定的字符串。左边的函数查找 <code class="r"><span class="RktVal">"dog"</span></code>，右边的函数查找 <code class="r"><span class="RktVal">"cat"</span></code>。这两个函数几乎无法区分。每个函数都处理字符串列表；每个函数体都由一个带有两个子句的 <code class="r"><span class="RktStxLink">cond</span></code> 表达式组成。如果输入是 <code class="r">'</code> <code class="r"><span class="RktPn">(</span></code> <code class="r"><span class="RktPn">)</span></code>，每个函数都产生 <code class="r"><span class="RktSym">#false</span></code>；每个函数都使用 <code class="r"><span class="RktStxLink">or</span></code> 表达式来判断第一项是否是所需项，如果不是，则递归地在列表其余部分中查找。唯一区别是嵌套的 <code class="r"><span class="RktStxLink">cond</span></code> 表达式中用于比较的字符串：<code class="r"><span class="RktSym">contains-dog?</span></code> 使用 <code class="r"><span class="RktVal">"dog"</span></code>，而 <code class="r"><span class="RktSym">contains-cat?</span></code> 使用 <code class="r"><span class="RktVal">"cat"</span></code>。为了突出差异，这两个字符串被加了阴影。</p>

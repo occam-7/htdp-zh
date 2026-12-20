@@ -1282,7 +1282,7 @@
 <p>图 <span class="figref">130</span> 显示了完整的解决方案。这里从 DSL 到合适函数调用的转换与原始组件一样大。对于现实世界的系统来说并非如此；DSL 组件往往只占整个产品的一小部分，这就是这种方法如此流行的原因。</p>
 <p><strong>练习</strong>383。运行图 <span class="figref">130</span> 中的代码，使用练习 382 中的 BW Machine 配置。</p>
 <figure class="fig">
-<figure class="fig">
+
 <div class="filebox"><p class="filetitle"><code class="r"><span class="RktSym">machine-configuration.xml</span></code></p><pre class="code">
   <span class="RktSym">&lt;machine</span> <span class="RktSym">initial=</span><span class="RktVal">"red"</span><span class="RktSym">&gt;</span>
    <span class="RktSym">&lt;action</span> <span class="RktSym">state=</span><span class="RktVal">"red"</span>    <span class="RktSym">next=</span><span class="RktVal">"green"</span> <span class="RktSym">/&gt;</span>
@@ -1290,7 +1290,7 @@
    <span class="RktSym">&lt;action</span> <span class="RktSym">state=</span><span class="RktVal">"yellow"</span> <span class="RktSym">next=</span><span class="RktVal">"red"</span> <span class="RktSym">/&gt;</span>
   <span class="RktSym">&lt;/machine&gt;</span>
 </pre></div>
-</figure>
+
 <figcaption>图 131：一个包含机器配置的文件</figcaption>
 </figure></section><section class="SsectionLevel3" data-doc="ch168" id="ch168"><h3 class="heading">22.4 读取 XML<span class="button-group"><a class="heading-anchor" href="#ch168" title="链接到此处">🔗</a></span></h3><p>系统管理员期望复杂的应用程序能从文件中读取配置程序，或者可能从网络上的某个地方读取。在 ISL+ 中，你的程序可以获取（一些）XML 信息。图 <span class="figref">132</span> 展示了教学包中的相关摘录。为了保持一致，图中使用后缀.v3 作为其 XML 表示，包括那些没有版本 2 的数据定义：</p>
 <aside class="note"><p>本节使用 <em>2htdp/batch-io</em>、<em>2htdp/universe</em> 和 <em>2htdp/image</em> 教学包。</p></aside>

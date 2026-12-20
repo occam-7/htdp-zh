@@ -1,48 +1,100 @@
+/* 中文版补充样式：除 CJK 字体回退与简化标签外，排版对齐原站 scribble 样式 */
 
 body, .main {
-  font-family: "Times New Roman", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  font-family: "Charter-Racket", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
 }
+
+/* 代码块：复刻原站 blockquote.SCodeFlow 的左点线、缩进与 Fira-Mono 字号 */
 pre.code {
-  font-family: "DejaVu Sans Mono", "Noto Sans Mono", Menlo, Consolas, monospace;
-  font-size: 95%;
+  font-family: "Fira-Mono", monospace;
+  font-size: 1rem;
   white-space: pre;
   overflow-x: auto;
-  margin: 0.8em 0 0.8em 1.2em;
+  margin: 1.18rem 2.36rem 1.18rem 0;
+  padding: 0 1.18rem;
+  border-left: 1px dotted black;
   max-width: 100%;
-  line-height: 1.35;
+  line-height: 1.5;
   tab-size: 4;
 }
+pre.code img { margin-top: 0.5em; margin-bottom: 0.5em; }
 pre.code .RktPn, code.r .RktPn { color: #843c24; }
-pre.code .RktSym, code.r .RktSym { color: #262680; }
+pre.code .RktSym, code.r .RktSym { color: #07A; }
 pre.code .RktVal, code.r .RktVal { color: #228b22; }
 pre.code .RktCmt, code.r .RktCmt { color: #c2741f; }
-pre.code .RktStxLink, code.r .RktStxLink { color: black; font-weight: bold; }
+pre.code .RktStxLink, code.r .RktStxLink { color: #07A; font-weight: 400; }
 pre.code .RktRes { color: #0000af; }
-code.r { font-family: "DejaVu Sans Mono", "Noto Sans Mono", Menlo, Consolas, monospace; }
-table.figtable { margin: 1em auto; border-collapse: collapse; table-layout: auto; display: block; width: fit-content; max-width: 100%; overflow-x: auto; }
-table.figtable td { padding: 0 0.4em; vertical-align: top; }
-table.figtable code.r { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font-family: monospace; }
+pre.code a { color: #07A; }
+code.r { font-family: "Fira-Mono", monospace; font-size: 1rem; }
+
+/* 图：对齐原站 .Figure / .FigureInside / .Legend */
 figure.fig {
-  margin: 1.2em 0;
+  margin: 1em 0;
   border: 1px solid #1818FF;
-  padding: 0.8em;
-  background: #fff;
+  padding: 0.2em;
+  background: #eee;
+  width: 100%;
 }
 figure.fig img { max-width: 100%; height: auto; }
-.maincolumn img { max-width: 100%; height: auto; }
-table.figtable img { max-width: 100%; height: auto; }
-figure.fig figcaption { font-size: 92%; margin-top: 0.5em; text-align: center; }
-aside.note {
-  border-left: 3px solid #bbb;
-  background: #f6f6f6;
-  margin: 1em 0;
-  padding: 0.4em 0.9em;
-  font-size: 95%;
+figure.fig figcaption {
+  font-size: 100%;
+  margin: 0;
+  text-align: center;
+  line-height: 1.4;
 }
+table.figtable { margin: 1em; border-collapse: collapse; table-layout: auto; display: block; width: fit-content; max-width: 100%; overflow-x: auto; }
+table.figtable td { padding: 0 0.4em; vertical-align: top; }
+table.figtable td:empty { width: 2.05em; padding: 0; }
+table.figtable pre.code, table.figtable code.r {
+  font-family: "Fira-Mono", monospace;
+  font-size: 1rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  white-space: pre;
+  overflow: visible;
+}
+table.figtable img { max-width: 100%; height: auto; }
+.maincolumn img { max-width: 100%; height: auto; }
+
+/* 原站没有灰底注记框，注记按正文段落排版 */
+aside.note {
+  display: block;
+  border: 0;
+  background: transparent;
+  margin: 0 0 1em 0;
+  padding: 0;
+  font-size: 100%;
+}
+aside.note p { margin: 0 0 1em 0; }
+
+.figref { color: #07A; }
+
 div.center { text-align: center; }
-div.filebox { border: 1px solid #999; margin: 1em 0; }
-p.filetitle { background: #eee; margin: 0; padding: 0.25em 0.5em; font-weight: bold; }
+div.filebox { border: none; margin: 0 2em 1em; }
+p.filetitle { background: #eee; margin: 0; padding: 0; font-weight: 400; text-align: right; }
+p.filetitle code.r, p.filetitle .RktSym { font-family: "Charter-Racket", serif; font-size: 1.18rem; color: #000; font-weight: 400; }
+div.filebox pre.code { margin: 0.5em; border: none; padding: 0; }
+
 @media (max-width: 760px) {
   .tocset { display: none; }
   .maincolumn { margin-left: 0 !important; }
 }
+
+/* 原站 shared.css / figure.css 中保留给少数遗留标签的规则 */
+.Figure, .FigureMulti, .FigureMultiWide, .Herefigure {
+  margin: 1em 0 1em 0;
+  border: 1px solid #1818FF;
+}
+.Figure, .FigureMulti, .Herefigure { width: 100%; }
+.FigureMultiWide { width: 125%; }
+.Centertext { text-align: center; margin: 0 0 0 0; }
+.Centerfigure { text-align: center; margin: 0 0 0 0; }
+.Leftfigure { text-align: left; margin: 0 0 0 0; }
+.Rightfigure { text-align: right; margin: 0 0 0 0; }
+.FigureInside { margin: 1em 1em 1em 1em; }
+.Ftitle { border: 1px solid #000000; padding: 0.2em; background-color: lightgrey;}
+.inbox { padding: 0.2em; border: 1px solid #000000; }
+.Right { text-align: right; }
+a.ex-end { background: black; height: 8pt; width: 3pt; overflow: hidden; display: inline-block; }
