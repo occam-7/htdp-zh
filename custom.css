@@ -88,8 +88,42 @@ aside.note {
 }
 aside.note p { margin: 0; font-family: "Fira", sans-serif; font-size: 1rem; line-height: 1.6; }
 aside.note p + p { margin-top: 1em; }
+aside.note .note-toggle { display: none; }
 @media all and (max-width: 1339px) {
   aside.note { float: none; clear: both; width: auto; }
+  /* 窄屏：不再把整段注释塞进正文流，收成一个「注」标签，点击展开 */
+  aside.note.note-ready {
+    display: inline-block;
+    margin: 0.25em 0.5em 0.25em 0;
+    padding: 0;
+    background: none;
+    border: none;
+    vertical-align: middle;
+  }
+  aside.note.note-ready .note-toggle {
+    display: inline-block;
+    cursor: pointer;
+    font-family: "Fira", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #07A;
+    background: hsl(60, 29%, 94%);
+    border: 1px solid #ccb;
+    border-left: 0.4rem solid #ccb;
+    padding: 0 0.55em;
+  }
+  aside.note.note-ready .note-toggle:hover { background: #ecece0; }
+  aside.note.note-ready .note-body { display: none; }
+  aside.note.note-ready.open {
+    display: block;
+    margin: 1rem 0 1rem 0;
+    padding: 0.5em 1em 0.5em 0.75em;
+    background: hsl(60, 29%, 94%);
+    border: 1px solid #ccb;
+    border-left: 0.4rem solid #ccb;
+  }
+  aside.note.note-ready.open .note-toggle { margin-bottom: 0.25em; }
+  aside.note.note-ready.open .note-body { display: block; }
 }
 @media all and (min-width: 1340px) {
   aside.note { margin: 0 -22.5rem 1rem 0; clear: right; width: 18rem; }
