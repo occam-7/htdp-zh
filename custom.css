@@ -17,7 +17,7 @@ pre.code {
   line-height: 1.5;
   tab-size: 4;
 }
-pre.code img { margin-top: 0.5em; margin-bottom: 0.5em; }
+pre.code img { vertical-align: 0; margin: -3px; }
 pre.code .RktPn, code.r .RktPn { color: #843c24; }
 pre.code .RktSym, code.r .RktSym { color: #07A; }
 pre.code .RktVal, code.r .RktVal { color: #228b22; }
