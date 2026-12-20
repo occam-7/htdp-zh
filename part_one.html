@@ -209,7 +209,7 @@
 <p><strong>练习</strong>5. 使用<em>2htdp/image</em>教学包创建简单小船或树的图像。确保你可以轻松更改整个图像的比例。</p>
 <p><strong>练习</strong>6. 将下面一行添加到定义区：</p>
 <aside class="note"><p>将该图像复制并粘贴到你的 DrRacket 中。</p></aside>
-<pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktSym">cat</span> <span class="RktPn">)</span></pre>
+<pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktSym">cat</span> <img alt="" height="117" src="images/cat1.png" width="75"/><span class="RktPn">)</span></pre>
 <p>创建一个表达式，统计该图像中的像素数量。</p></section><section class="SsectionLevel3" data-doc="ch023" id="ch023"><h3 class="heading">1.5 布尔值的算术<span class="button-group"><a class="heading-anchor" href="#ch023" title="链接到此处">🔗</a></span></h3><p>在我们能够设计程序之前，还需要最后一种基本数据：布尔值。只有两种<em>布尔</em>值：<code class="r"><span class="RktSym">#true</span></code> 和 <code class="r"><span class="RktSym">#false</span></code>。程序用布尔值来表示决策或开关状态。</p>
 <p>用布尔值进行计算也很简单。具体来说，BSL 程序只需要三种运算：<code class="r"><span class="RktStxLink">or</span></code>、<code class="r"><span class="RktStxLink">and</span></code> 和 <code class="r"><span class="RktStxLink">not</span></code>。这些运算有点类似于数字的加法、乘法和取负。当然，因为只有两种布尔值，实际上可以演示这些函数在<strong>所有</strong>可能情况下的行为：</p>
 <ul><li><p><code class="r"><span class="RktStxLink">or</span></code> 检查给定的布尔值中是否有<strong>任意一个</strong>为 <code class="r"><span class="RktSym">#true</span></code>：</p>
@@ -277,7 +277,7 @@
 <aside class="note"><p>当然，<code class="r"><span class="RktSym">current-color</span></code> 定义中的点并不是程序的一部分。请将它们替换为一个表示颜色的字符串。</p></aside>
 <p>接下来的几章将介绍比 <code class="r"><span class="RktStxLink">if</span></code> 更好的表达式来表示条件计算，更重要的是，介绍设计它们的系统化方法。</p>
 <p><strong>练习</strong>8. 将以下行添加到定义区：</p>
-<pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktSym">cat</span> <span class="RktPn">)</span></pre>
+<pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktSym">cat</span> <img alt="" height="117" src="images/cat1.png" width="75"/><span class="RktPn">)</span></pre>
 <p>创建一个条件表达式，判断图像是高还是宽。如果图像的高度大于或等于其宽度，则应将其标记为 <code class="r"><span class="RktVal">"tall"</span></code>；否则标记为 <code class="r"><span class="RktVal">"wide"</span></code>。关于如何在 DrRacket 中创建此类表达式，请参见练习 1；在实验时，请将猫替换为你选择的矩形，以确保你知道预期的答案。</p>
 <p>现在尝试以下修改。创建一个表达式，判断图片是 <code class="r"><span class="RktVal">"tall"</span></code>、<code class="r"><span class="RktVal">"wide"</span></code> 还是 <code class="r"><span class="RktVal">"square"</span></code>。</p></section><section class="SsectionLevel3" data-doc="ch025" id="ch025"><h3 class="heading">1.7 谓词：了解你的数据<span class="button-group"><a class="heading-anchor" href="#ch025" title="链接到此处">🔗</a></span></h3><p>回想一下表达式 <code class="r"><span class="RktPn">(</span></code> <code class="r"><span class="RktSym">string-length</span></code> <code class="r"><span class="RktVal">42</span></code> <code class="r"><span class="RktPn">)</span></code> 及其结果。实际上，这个表达式没有结果，它会发出错误信号。DrRacket 通过交互区中的红色文本以及在定义区中高亮显示有问题的表达式来让你知道错误。当你把这个表达式（或它的同类表达式）深度嵌套在另一个表达式中时，这种标记错误的方式尤其有用：</p>
 <pre class="code"><span class="RktPn">(</span><span class="RktSym">*</span> <span class="RktPn">(</span><span class="RktSym">+</span> <span class="RktPn">(</span><span class="RktSym">string-length</span> <span class="RktVal">42</span><span class="RktPn">)</span> <span class="RktVal">1</span><span class="RktPn">)</span> <span class="RktSym">pi</span><span class="RktPn">)</span></pre>
@@ -1123,12 +1123,12 @@
 <p>并在 DrRacket 的交互区中执行，然后让你的车穿越超空间。</p>
 <p>你可能会好奇为什么这次程序修改如此直接。实际上有两个原因。首先，本书及其软件严格区分程序所跟踪的数据——<em>模型</em>——与它显示的图像——<em>视图</em>。特别是，处理事件的函数与状态如何渲染无关。如果我们希望修改状态的渲染方式，我们可以专注于 <code class="r"><span class="RktSym">to-draw</span></code> 子句中指定的函数。其次，程序和函数的设计诀窍以正确的方式组织程序。如果问题陈述中发生任何变化，再次遵循设计诀窍自然会指出原始问题解决方案需要在何处更改。虽然这对于我们现在处理的简单问题来说可能显而易见，但它对于程序员在现实世界中遇到的那种问题至关重要。</p></section><section class="SsectionLevel3" data-doc="ch039" id="ch039"><h3 class="heading">3.7 虚拟宠物世界<span class="button-group"><a class="heading-anchor" href="#ch039" title="链接到此处">🔗</a></span></h3><p>本练习部分介绍虚拟宠物游戏的前两个要素。它起初只是显示一只不断在画布上走动的猫。当然，一直走动会让猫不开心，而这种不开心也会表现出来。和所有宠物一样，你可以尝试抚摸它，这有点帮助；或者尝试喂食，这帮助更大。</p>
 <p>那么让我们从我们最喜欢的猫的图片开始：</p>
-<pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktSym">cat1</span> <span class="RktPn">)</span></pre>
+<pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktSym">cat1</span> <img alt="" height="117" src="images/cat1.png" width="75"/><span class="RktPn">)</span></pre>
 <p>复制猫图片并粘贴到 DrRacket 中，然后用 <code class="r"><span class="RktStxLink">define</span></code> 给图片命名，就像上面那样。</p>
 <p><strong>练习</strong>45. 设计一个“虚拟猫”世界程序，使猫从左到右连续移动。我们称之为 <code class="r"><span class="RktSym">cat-prog</span></code>，并假设它接收猫的起始位置。此外，让猫每个时钟滴答移动三像素。每当猫从右侧消失时，它会在左侧重新出现。你可能希望查阅 <code class="r"><span class="RktSym">modulo</span></code> 函数。</p>
 <p><strong>练习</strong>46. 用一张略有不同的图片改进猫的动画：</p>
 <aside class="note"><p>这两张图片<em>是</em>不同的。</p></aside>
-<pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktSym">cat2</span> <span class="RktPn">)</span></pre>
+<pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktSym">cat2</span> <img alt="" height="117" src="images/cat2.png" width="75"/><span class="RktPn">)</span></pre>
 <p>调整练习 45 中的渲染函数，使其根据 x 坐标是否为奇数来使用某一张猫的图片。在 HelpDesk 中查阅 <code class="r"><span class="RktSym">odd?</span></code>，并使用 <code class="r"><span class="RktStxLink">cond</span></code> 表达式来选择猫的图片。</p>
 <p><strong>练习</strong>47. 设计一个世界程序，维护并显示一个“快乐计”。我们称之为 <code class="r"><span class="RktSym">gauge-prog</span></code>，并约定快乐是 0 到 100（含）之间的一个数。</p>
 <p><code class="r"><span class="RktSym">gauge-prog</span></code> 程序接收当前快乐水平。每当时钟滴答一次，快乐水平减少 <code class="r"><span class="RktVal">0.1</span></code>；但永远不会低于 <code class="r"><span class="RktVal">0</span></code>。每次按下下箭头键，快乐减少 <code class="r"><span class="RktVal">1/5</span></code>；每次按下上箭头键，快乐增加 <code class="r"><span class="RktVal">1/3</span></code>。</p>
@@ -2398,7 +2398,7 @@
 <p><strong>提示</strong>（1）重用“虚拟宠物世界”中世界程序的函数。（2）使用前一个练习中的结构体类型来表示世界状态。</p>
 <p><strong>练习</strong>90. 修改前面练习中的<code class="r"><span class="RktSym">happy-cat</span></code>程序，使得当猫的幸福值降到<code class="r"><span class="RktVal">0</span></code>时程序停止。</p>
 <p><strong>练习</strong>91. 扩展练习 88 中的结构体类型定义和数据定义，增加一个方向字段。调整你的<code class="r"><span class="RktSym">happy-cat</span></code>程序，使猫按照指定的方向移动。程序应让猫沿当前方向移动，并在到达场景两端时让猫掉头。</p>
-<pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktSym">cham</span> <span class="RktPn">)</span></pre>
+<pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktSym">cham</span> <img alt="" height="150" src="images/chameleon.png" width="63"/><span class="RktPn">)</span></pre>
 <p>上面的变色龙图画是一幅<strong>透明</strong>图像。要将其插入 DrRacket，请使用“插入图像”菜单项插入它。使用此命令可以保留图画像素的透明性。</p>
 <p>当一幅部分透明的图像与一个彩色形状（例如矩形）组合时，图像会呈现底层颜色。在变色龙图画中，实际上是动物的内部是透明的；外部区域是纯白色。在你的 DrRacket 中尝试以下表达式：</p>
 <pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktSym">background</span>
