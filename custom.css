@@ -58,6 +58,8 @@ table.figtable.frac td { padding: 0; line-height: 1.4; }
 table.figtable.frac img { vertical-align: 0; margin: -3px; }
 table.figtable.frac tr:first-child td { border-bottom: 1px solid black; }
 table.figtable td:empty { width: 2.05em; padding: 0; }
+table.figtable.arith td:first-child { white-space: nowrap; }
+table.figtable.arith tr:first-child td { border-bottom: 1px solid black; }
 table.figtable pre.code, table.figtable code.r {
   font-family: "Fira-Mono", monospace;
   font-size: 1rem;
