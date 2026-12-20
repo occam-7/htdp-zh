@@ -19,9 +19,9 @@ pre.code .RktCmt, code.r .RktCmt { color: #c2741f; }
 pre.code .RktStxLink, code.r .RktStxLink { color: black; font-weight: bold; }
 pre.code .RktRes { color: #0000af; }
 code.r { font-family: "DejaVu Sans Mono", "Noto Sans Mono", Menlo, Consolas, monospace; }
-table.figtable { margin: 1em auto; border-collapse: collapse; table-layout: fixed; width: 100%; max-width: 100%; }
-table.figtable td { padding: 0 0.4em; vertical-align: top; overflow: hidden; overflow-wrap: anywhere; }
-table.figtable code.r { display: block; white-space: pre; font-family: monospace; }
+table.figtable { margin: 1em auto; border-collapse: collapse; table-layout: auto; display: block; width: fit-content; max-width: 100%; overflow-x: auto; }
+table.figtable td { padding: 0 0.4em; vertical-align: top; }
+table.figtable code.r { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font-family: monospace; }
 figure.fig {
   margin: 1.2em 0;
   border: 1px solid #1818FF;
