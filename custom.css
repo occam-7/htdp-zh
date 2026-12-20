@@ -88,6 +88,9 @@ aside.note {
 }
 aside.note p { margin: 0; font-family: "Fira", sans-serif; font-size: 1rem; line-height: 1.6; }
 aside.note p + p { margin-top: 1em; }
+@media all and (max-width: 1339px) {
+  aside.note { float: none; clear: both; width: auto; }
+}
 @media all and (min-width: 1340px) {
   aside.note { margin: 0 -22.5rem 1rem 0; clear: right; width: 18rem; }
 }
