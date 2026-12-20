@@ -105,7 +105,7 @@
 <p><strong>练习</strong>423. 定义 <code class="r"><span class="RktSym">partition</span></code>。它接收一个 <code class="r"><span class="RktSym">String</span></code> s 和一个自然数 <code class="r"><span class="RktSym">n</span></code>。该函数产生一个由大小为 <code class="r"><span class="RktSym">n</span></code> 的字符串块组成的列表。</p>
 <p>对于非空字符串 <code class="r"><span class="RktSym">s</span></code> 和正自然数 <code class="r"><span class="RktSym">n</span></code>，</p>
 <pre class="code"><span class="RktPn">(</span><span class="RktSym">equal?</span> <span class="RktPn">(</span><span class="RktSym">partition</span> <span class="RktSym">s</span> <span class="RktSym">n</span><span class="RktPn">)</span> <span class="RktPn">(</span><span class="RktSym">bundle</span> <span class="RktPn">(</span><span class="RktSym">explode</span> <span class="RktSym">s</span><span class="RktPn">)</span> <span class="RktSym">n</span><span class="RktPn">)</span><span class="RktPn">)</span></pre>
-<p>等于 <code class="r"><span class="RktSym">#true</span></code>。但不要把这个等式用作 <code class="r"><span class="RktSym">partition</span></code> 的定义；请改用 <code class="r"><span class="RktSym">substring</span></code>。</p>
+<p>等于 <code class="r"><span class="RktVal">#true</span></code>。但不要把这个等式用作 <code class="r"><span class="RktSym">partition</span></code> 的定义；请改用 <code class="r"><span class="RktSym">substring</span></code>。</p>
 <p><strong>提示</strong>让 <code class="r"><span class="RktSym">partition</span></code> 对空字符串产生其自然的结果。对于 <code class="r"><span class="RktSym">n</span></code> 是 <code class="r"><span class="RktVal">0</span></code> 的情况，参见练习 421。</p>
 <p><strong>注意</strong><code class="r"><span class="RktSym">partition</span></code> 函数在某种程度上比 <code class="r"><span class="RktSym">bundle</span></code> 更接近一个协作式 DrRacket 环境所需要的功能。</p></section><section class="SsectionLevel3" data-doc="ch186" id="ch186"><h3 class="heading">25.2 忽略结构的递归<span class="button-group"><a class="heading-anchor" href="#ch186" title="链接到此处">🔗</a></span></h3><p>回想一下，来自“按组合设计”的 <code class="r"><span class="RktSym">sort&gt;</span></code> 函数接收一个数字列表，并按照某种顺序（通常是升序或降序）重新排列它。它通过将第一个数字插入到列表其余部分已排序结果的适当位置来进行。换句话说，它是一个结构化递归函数，会重新处理自然递归的结果。</p>
 <p>Hoare 的快速排序算法以截然不同的方式对列表进行排序，并已成为生成递归的经典示例。其底层生成步骤使用历史悠久的“分而治之”策略。也就是说，它将问题的非平凡实例分成两个更小、相关的问题；解决这些更小的问题；然后将它们的解合并为原始问题的解。在快速排序算法中，中间目标是将数字列表分成两个列表：</p>
@@ -921,7 +921,7 @@
 <span class="RktPn">(</span><span class="RktStxLink">check-expect</span> <span class="RktPn">(</span><span class="RktSym">rhs</span> <span class="RktPn">(</span><span class="RktSym">first</span> <span class="RktSym">M</span><span class="RktPn">)</span><span class="RktPn">)</span> <span class="RktVal">10</span><span class="RktPn">)</span>
 <span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktPn">(</span><span class="RktSym">rhs</span> <span class="RktSym">e</span><span class="RktPn">)</span>
   <span class="RktPn">(</span><span class="RktSym">first</span> <span class="RktPn">(</span><span class="RktSym">reverse</span> <span class="RktSym">e</span><span class="RktPn">)</span><span class="RktPn">)</span><span class="RktPn">)</span></pre>
-<p><strong>练习</strong>462. 设计函数 <code class="r"><span class="RktSym">check-solution</span></code>。它接受一个 <code class="r"><span class="RktSym">SOE</span></code> 和一个 <code class="r"><span class="RktSym">Solution</span></code>。将 <code class="r"><span class="RktSym">Solution</span></code> 中的数代入 <code class="r"><span class="RktSym">SOE</span></code> 的 <code class="r"><span class="RktSym">Equation</span></code> s 中的变量后，如果左右两边的值相等，则结果为 <code class="r"><span class="RktSym">#true</span></code>；否则函数产生 <code class="r"><span class="RktSym">#false</span></code>。使用 <code class="r"><span class="RktSym">check-solution</span></code>，并用 <code class="r"><span class="RktStxLink">check-satisfied</span></code> 来构造测试。</p>
+<p><strong>练习</strong>462. 设计函数 <code class="r"><span class="RktSym">check-solution</span></code>。它接受一个 <code class="r"><span class="RktSym">SOE</span></code> 和一个 <code class="r"><span class="RktSym">Solution</span></code>。将 <code class="r"><span class="RktSym">Solution</span></code> 中的数代入 <code class="r"><span class="RktSym">SOE</span></code> 的 <code class="r"><span class="RktSym">Equation</span></code> s 中的变量后，如果左右两边的值相等，则结果为 <code class="r"><span class="RktVal">#true</span></code>；否则函数产生 <code class="r"><span class="RktVal">#false</span></code>。使用 <code class="r"><span class="RktSym">check-solution</span></code>，并用 <code class="r"><span class="RktStxLink">check-satisfied</span></code> 来构造测试。</p>
 <p><strong>提示</strong>先设计函数 <code class="r"><span class="RktSym">plug-in</span></code>。它接受一个 <code class="r"><span class="RktSym">Equation</span></code> 的左侧和一个 <code class="r"><span class="RktSym">Solution</span></code>，并计算将解中的数代入变量后左侧的值。</p>
 <p><em>高斯消元法</em>是求线性方程组解的一种标准方法。它由两个步骤组成。第一步是将方程组变换为形状不同但解相同的方程组。第二步是一次求一个方程的解。这里我们重点关注第一步，因为它是生成递归的又一个有趣实例。</p>
 <p>高斯消元算法的第一步称为“三角化”，因为结果是三角形的方程组。相比之下，原始系统是矩形。为了理解这个术语，请看这个表示原始系统的列表：</p>
@@ -1065,7 +1065,7 @@
 <p>对 <code class="r"><span class="RktSym">find-path</span></code> 的第一次调用必须返回一条唯一路径，第二次调用必须从两条路径中选择一条，第三次调用必须表明从 <code class="r">'</code> <code class="r"><span class="RktSym">C</span></code> 到 <code class="r">'</code> <code class="r"><span class="RktSym">G</span></code> 在 <code class="r"><span class="RktSym">sample-graph</span></code> 中没有路径。那么，关于如何构造返回值，这里有两种可能的方案：</p>
 <ul><li><p>该函数的结果由从 <code class="r"><span class="RktSym">origination</span></code> 节点到 <code class="r"><span class="RktSym">destination</span></code> 节点的所有节点组成，包括这两个节点。在这种情况下，可以用空路径表示两个节点之间没有路径。</p>
 <aside class="note"><p>很容易想象其他方案，例如跳过这两个给定节点中的任意一个。</p></aside></li><li><p>或者，由于调用本身已经列出了其中的两个节点，输出可以只提及路径的“内部”节点。那么第一次调用的答案将是 <code class="r">'</code> <code class="r"><span class="RktPn">(</span></code> <code class="r"><span class="RktPn">)</span></code>，因为 <code class="r">'</code> <code class="r"><span class="RktSym">D</span></code> 是 <code class="r">'</code> <code class="r"><span class="RktSym">C</span></code> 的直接邻居。当然，<code class="r">'</code> <code class="r"><span class="RktPn">(</span></code> <code class="r"><span class="RktPn">)</span></code> 此时就不能再表示失败了。</p></li></ul>
-<p>关于无路径问题，我们必须选择一个不同的值来表示这一概念。因为 <code class="r"><span class="RktSym">#false</span></code> 是独特的、有意义的，并且在两种情况下都适用，我们选择它。至于多条路径问题，我们暂时推迟做出选择，并在示例部分列出两种可能性：</p>
+<p>关于无路径问题，我们必须选择一个不同的值来表示这一概念。因为 <code class="r"><span class="RktVal">#false</span></code> 是独特的、有意义的，并且在两种情况下都适用，我们选择它。至于多条路径问题，我们暂时推迟做出选择，并在示例部分列出两种可能性：</p>
 <pre class="code"><span class="RktCmt">; A Path is a [List-of Node].</span>
 <span class="RktCmt">; interpretation The list of nodes specifies a sequence</span>
 <span class="RktCmt">; of immediate neighbors that leads from the first</span>
@@ -1073,26 +1073,26 @@
 
 <span class="RktCmt">; Node Node Graph -&gt; [Maybe Path]</span>
 <span class="RktCmt">; finds a path from origination to destination in G</span>
-<span class="RktCmt">; if there is no path, the function produces #false</span>
+<span class="RktCmt">; if there is no path, the function produces </span><span class="RktVal">#false</span>
 
 <span class="RktPn">(</span><span class="RktStxLink">check-expect</span> <span class="RktPn">(</span><span class="RktSym">find-path</span> '<span class="RktSym">C</span> '<span class="RktSym">D</span> <span class="RktSym">sample-graph</span><span class="RktPn">)</span>
               '<span class="RktPn">(</span><span class="RktSym">C</span> <span class="RktSym">D</span><span class="RktPn">)</span><span class="RktPn">)</span>
 <span class="RktPn">(</span><span class="RktStxLink">check-member-of</span> <span class="RktPn">(</span><span class="RktSym">find-path</span> '<span class="RktSym">E</span> '<span class="RktSym">D</span> <span class="RktSym">sample-graph</span><span class="RktPn">)</span>
                  '<span class="RktPn">(</span><span class="RktSym">E</span> <span class="RktSym">F</span> <span class="RktSym">D</span><span class="RktPn">)</span> '<span class="RktPn">(</span><span class="RktSym">E</span> <span class="RktSym">C</span> <span class="RktSym">D</span><span class="RktPn">)</span><span class="RktPn">)</span>
 <span class="RktPn">(</span><span class="RktStxLink">check-expect</span> <span class="RktPn">(</span><span class="RktSym">find-path</span> '<span class="RktSym">C</span> '<span class="RktSym">G</span> <span class="RktSym">sample-graph</span><span class="RktPn">)</span>
-              <span class="RktSym">#false</span><span class="RktPn">)</span>
+              <span class="RktVal">#false</span><span class="RktPn">)</span>
 
 <span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktPn">(</span><span class="RktSym">find-path</span> <span class="RktSym">origination</span> <span class="RktSym">destination</span> <span class="RktSym">G</span><span class="RktPn">)</span>
-  <span class="RktSym">#false</span><span class="RktPn">)</span></pre>
+  <span class="RktVal">#false</span><span class="RktPn">)</span></pre>
 <p>我们的下一个设计步骤是理解该函数的四个关键部分：“平凡问题”条件、匹配的解、生成新问题以及组合步骤。上述关于搜索过程的讨论以及对三个示例的分析给出了答案：</p>
 <ol><li><p>如果给定图中的两个节点由一条箭头直接连接，那么路径就只包含这两个节点。但还有一种更简单的情况，即当 <code class="r"><span class="RktSym">find-path</span></code> 的 <code class="r"><span class="RktSym">origination</span></code> 参数等于其 <code class="r"><span class="RktSym">destination</span></code> 时。</p></li><li><p>在第二种情况下，问题确实很平凡，对应的答案是 <code class="r"><span class="RktPn">(</span></code> <code class="r"><span class="RktSym">list</span></code> <code class="r"><span class="RktSym">destination</span></code> <code class="r"><span class="RktPn">)</span></code>。</p></li><li><p>如果参数不同，算法必须检查 <code class="r"><span class="RktSym">origination</span></code> 的所有直接邻居，并确定从其中任何一个到 <code class="r"><span class="RktSym">destination</span></code> 是否存在路径。换句话说，选择其中一个邻居会生成一个“寻找路径”问题的新实例。</p></li><li><p>最后，一旦算法有了从 <code class="r"><span class="RktSym">origination</span></code> 的某个邻居到 <code class="r"><span class="RktSym">destination</span></code> 的路径，就很容易构造一条从前者到后者的完整路径——只需将 <code class="r"><span class="RktSym">origination</span></code> 节点添加到列表中。</p></li></ol>
 <p>从编程的角度来看，第三点至关重要。由于一个节点可以有任意数量的邻居，“检查所有邻居”的任务对于单个基本操作来说过于复杂。我们需要一个辅助函数，它消耗一个节点列表，并为其中每个节点生成一个新的路径问题。换句话说，该函数是 <code class="r"><span class="RktSym">find-path</span></code> 的面向列表版本。</p>
 <p>我们把这个辅助函数称为 <code class="r"><span class="RktSym">find-path/list</span></code>，并为它陈述一个愿望：</p>
 <pre class="code"><span class="RktCmt">; [List-of Node] Node Graph -&gt; [Maybe Path]</span>
 <span class="RktCmt">; finds a path from some node on lo-originations to</span>
-<span class="RktCmt">; destination; otherwise, it produces #false</span>
+<span class="RktCmt">; destination; otherwise, it produces </span><span class="RktVal">#false</span>
 <span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktPn">(</span><span class="RktSym">find-path/list</span> <span class="RktSym">lo-originations</span> <span class="RktSym">destination</span> <span class="RktSym">G</span><span class="RktPn">)</span>
-  <span class="RktSym">#false</span><span class="RktPn">)</span></pre>
+  <span class="RktVal">#false</span><span class="RktPn">)</span></pre>
 <p>利用这个愿望，我们可以填写生成递归函数的通用模板，得到 <code class="r"><span class="RktSym">find-path</span></code> 的初稿：</p>
 <pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktPn">(</span><span class="RktSym">find-path</span> <span class="RktSym">origination</span> <span class="RktSym">destination</span> <span class="RktSym">G</span><span class="RktPn">)</span>
   <span class="RktPn">(</span><span class="RktStxLink">cond</span>
@@ -1103,7 +1103,7 @@
       <span class="RktSym">...</span><span class="RktPn">(</span><span class="RktSym">find-path/list</span> <span class="RktPn">(</span><span class="RktSym">neighbors</span> <span class="RktSym">origination</span> <span class="RktSym">G</span><span class="RktPn">)</span>
                          <span class="RktSym">destination</span> <span class="RktSym">G</span><span class="RktPn">)</span> <span class="RktSym">...</span><span class="RktPn">)</span><span class="RktPn">]</span><span class="RktPn">)</span><span class="RktPn">)</span></pre>
 <p>它使用了练习471中的<code class="r"><span class="RktSym">neighbors</span></code>以及愿望清单函数<code class="r"><span class="RktSym">find-path/list</span></code>，除此之外都使用关于生成递归函数的四个问题的答案。</p>
-<p>设计过程的其余部分涉及正确组合这些函数的细节。考虑 <code class="r"><span class="RktSym">find-path/list</span></code> 的签名。与 <code class="r"><span class="RktSym">find-path</span></code> 类似，它产生 [ <code class="r"><span class="RktSym">Maybe</span></code> <code class="r"><span class="RktSym">Path</span></code>]。也就是说，如果它从任一邻居找到一条路径，就产生这条路径；否则，如果没有邻居与 <code class="r"><span class="RktSym">destination</span></code> 相连，该函数就产生 <code class="r"><span class="RktSym">#false</span></code>。因此 <code class="r"><span class="RktSym">find-path</span></code> 的答案取决于 <code class="r"><span class="RktSym">find-path/list</span></code> 产生的结果类型，这意味着代码必须用 <code class="r"><span class="RktStxLink">cond</span></code> 表达式区分这两种可能的答案：</p>
+<p>设计过程的其余部分涉及正确组合这些函数的细节。考虑 <code class="r"><span class="RktSym">find-path/list</span></code> 的签名。与 <code class="r"><span class="RktSym">find-path</span></code> 类似，它产生 [ <code class="r"><span class="RktSym">Maybe</span></code> <code class="r"><span class="RktSym">Path</span></code>]。也就是说，如果它从任一邻居找到一条路径，就产生这条路径；否则，如果没有邻居与 <code class="r"><span class="RktSym">destination</span></code> 相连，该函数就产生 <code class="r"><span class="RktVal">#false</span></code>。因此 <code class="r"><span class="RktSym">find-path</span></code> 的答案取决于 <code class="r"><span class="RktSym">find-path/list</span></code> 产生的结果类型，这意味着代码必须用 <code class="r"><span class="RktStxLink">cond</span></code> 表达式区分这两种可能的答案：</p>
 <pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktPn">(</span><span class="RktSym">find-path</span> <span class="RktSym">origination</span> <span class="RktSym">destination</span> <span class="RktSym">G</span><span class="RktPn">)</span>
   <span class="RktPn">(</span><span class="RktStxLink">cond</span>
     <span class="RktPn">[</span><span class="RktPn">(</span><span class="RktSym">symbol=?</span> <span class="RktSym">origination</span> <span class="RktSym">destination</span><span class="RktPn">)</span>
@@ -1119,7 +1119,7 @@
 <figure class="fig">
 <pre class="code"><span class="RktCmt">; Node Node Graph -&gt; [Maybe Path]</span>
 <span class="RktCmt">; finds a path from origination to destination in G</span>
-<span class="RktCmt">; if there is no path, the function produces #false</span>
+<span class="RktCmt">; if there is no path, the function produces </span><span class="RktVal">#false</span>
 <span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktPn">(</span><span class="RktSym">find-path</span> <span class="RktSym">origination</span> <span class="RktSym">destination</span> <span class="RktSym">G</span><span class="RktPn">)</span>
   <span class="RktPn">(</span><span class="RktStxLink">cond</span>
     <span class="RktPn">[</span><span class="RktPn">(</span><span class="RktSym">symbol=?</span> <span class="RktSym">origination</span> <span class="RktSym">destination</span><span class="RktPn">)</span> <span class="RktPn">(</span><span class="RktSym">list</span> <span class="RktSym">destination</span><span class="RktPn">)</span><span class="RktPn">]</span>
@@ -1127,15 +1127,15 @@
                   <span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktSym">candidate</span>
                     <span class="RktPn">(</span><span class="RktSym">find-path/list</span> <span class="RktSym">next</span> <span class="RktSym">destination</span> <span class="RktSym">G</span><span class="RktPn">)</span><span class="RktPn">)</span><span class="RktPn">)</span>
             <span class="RktPn">(</span><span class="RktStxLink">cond</span>
-              <span class="RktPn">[</span><span class="RktPn">(</span><span class="RktSym">boolean?</span> <span class="RktSym">candidate</span><span class="RktPn">)</span> <span class="RktSym">#false</span><span class="RktPn">]</span>
+              <span class="RktPn">[</span><span class="RktPn">(</span><span class="RktSym">boolean?</span> <span class="RktSym">candidate</span><span class="RktPn">)</span> <span class="RktVal">#false</span><span class="RktPn">]</span>
               <span class="RktPn">[</span><span class="RktStxLink">else</span> <span class="RktPn">(</span><span class="RktSym">cons</span> <span class="RktSym">origination</span> <span class="RktSym">candidate</span><span class="RktPn">)</span><span class="RktPn">]</span><span class="RktPn">)</span><span class="RktPn">)</span><span class="RktPn">]</span><span class="RktPn">)</span><span class="RktPn">)</span>
 
 <span class="RktCmt">; [List-of Node] Node Graph -&gt; [Maybe Path]</span>
 <span class="RktCmt">; finds a path from some node on lo-Os to D</span>
-<span class="RktCmt">; if there is no path, the function produces #false</span>
+<span class="RktCmt">; if there is no path, the function produces </span><span class="RktVal">#false</span>
 <span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktPn">(</span><span class="RktSym">find-path/list</span> <span class="RktSym">lo-Os</span> <span class="RktSym">D</span> <span class="RktSym">G</span><span class="RktPn">)</span>
   <span class="RktPn">(</span><span class="RktStxLink">cond</span>
-    <span class="RktPn">[</span><span class="RktPn">(</span><span class="RktSym">empty?</span> <span class="RktSym">lo-Os</span><span class="RktPn">)</span> <span class="RktSym">#false</span><span class="RktPn">]</span>
+    <span class="RktPn">[</span><span class="RktPn">(</span><span class="RktSym">empty?</span> <span class="RktSym">lo-Os</span><span class="RktPn">)</span> <span class="RktVal">#false</span><span class="RktPn">]</span>
     <span class="RktPn">[</span><span class="RktStxLink">else</span> <span class="RktPn">(</span><span class="RktSym">local</span> <span class="RktPn">(</span><span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktSym">candidate</span>
                     <span class="RktPn">(</span><span class="RktSym">find-path</span> <span class="RktPn">(</span><span class="RktSym">first</span> <span class="RktSym">lo-Os</span><span class="RktPn">)</span> <span class="RktSym">D</span> <span class="RktSym">G</span><span class="RktPn">)</span><span class="RktPn">)</span><span class="RktPn">)</span>
             <span class="RktPn">(</span><span class="RktStxLink">cond</span>
@@ -1145,7 +1145,7 @@
 <figcaption>图 169：在图中寻找路径</figcaption>
 </figure>
 <p>图 <span class="figref">169</span> 包含了 <code class="r"><span class="RktSym">find-path</span></code> 的完整定义。它还包含了 <code class="r"><span class="RktSym">find-path/list</span></code> 的定义，该函数通过结构递归处理其第一个参数。对于列表中的每个节点，<code class="r"><span class="RktSym">find-path/list</span></code> 使用 <code class="r"><span class="RktSym">find-path</span></code> 来检查是否存在路径。如果 <code class="r"><span class="RktSym">find-path</span></code> 确实产生一条路径，那么这条路径就是它的答案。否则，<code class="r"><span class="RktSym">find-path/list</span></code> 就回溯。</p>
-<p><strong>注意</strong>“树”一章讨论了结构世界中的回溯。一个特别好的例子是在家谱中搜索蓝眼睛的祖先的函数。当函数遇到一个节点时，它首先搜索家谱的一个分支，比如父亲那一支；如果这次搜索产生 <code class="r"><span class="RktSym">#false</span></code>，它就搜索另一半。由于图是树的推广，将这个函数与 <code class="r"><span class="RktSym">find-path</span></code> 进行比较是一个有启发性的练习。<strong>结束</strong></p>
+<p><strong>注意</strong>“树”一章讨论了结构世界中的回溯。一个特别好的例子是在家谱中搜索蓝眼睛的祖先的函数。当函数遇到一个节点时，它首先搜索家谱的一个分支，比如父亲那一支；如果这次搜索产生 <code class="r"><span class="RktVal">#false</span></code>，它就搜索另一半。由于图是树的推广，将这个函数与 <code class="r"><span class="RktSym">find-path</span></code> 进行比较是一个有启发性的练习。<strong>结束</strong></p>
 <p>最后，我们需要检查 <code class="r"><span class="RktSym">find-path</span></code> 是否对所有可能的输入都能产生答案。相对容易检查的是，当给定图 <span class="figref">168</span> 中的图以及该图中的任意两个节点时，<code class="r"><span class="RktSym">find-path</span></code> 总能产生某个答案。停！在继续阅读之前先解决下一个练习。</p>
 <p><strong>练习</strong>472. 为 <code class="r"><span class="RktSym">find-path</span></code> 开发一个测试，输入为 <code class="r">'</code> <code class="r"><span class="RktSym">A</span></code>、<code class="r">'</code> <code class="r"><span class="RktSym">G</span></code> 和 <code class="r"><span class="RktSym">sample-graph</span></code>。</p>
 <p>看一看图 <span class="figref">168</span>。该函数会找到哪条路径？为什么？</p>
@@ -1176,7 +1176,7 @@
 <p>正如“抽象”所述，数据抽象的工作原理与函数抽象类似。这里你可以创建一个函数<code class="r"><span class="RktSym">abstract-find-path</span></code>，它比<code class="r"><span class="RktSym">find-path</span></code>多接受一个参数：<code class="r"><span class="RktSym">neighbors</span></code>。只要你总是向<code class="r"><span class="RktSym">abstract-find-path</span></code>传递一个来自<code class="r"><span class="RktSym">Graph</span></code>的图<code class="r"><span class="RktSym">G</span></code>以及匹配的<code class="r"><span class="RktSym">neighbors</span></code>函数，它就会正确地处理该图。虽然额外的参数暗示了传统意义上的抽象，但两个参数——<code class="r"><span class="RktSym">G</span></code>和<code class="r"><span class="RktSym">neighbors</span></code>——之间所需的关系实际上意味着<code class="r"><span class="RktSym">abstract-find-path</span></code>也是对<code class="r"><span class="RktSym">Graph</span></code>的定义进行了抽象。由于后者是一个数据定义，这个思想被称为数据抽象。</p>
 <p>当程序变大时，数据抽象成为构造程序组件的关键工具。《<em>How to Design</em>》系列的下一卷深入讨论这一思想；下一节用另一个例子来说明这一思想。<strong>结束</strong></p>
 <p><strong>练习</strong>476。有限状态机提出了一个关于有限状态机和字符串的问题，但立即推迟到本章，因为求解需要生成递归。你现在已经掌握了解决该问题所需的设计知识。</p>
-<p>设计函数 <code class="r"><span class="RktSym">fsm-match</span></code>。它读取有限状态机的数据表示和一个字符串。如果字符串中的字符序列使有限状态机从初始状态转换到终止状态，它就产生 <code class="r"><span class="RktSym">#true</span></code>。</p>
+<p>设计函数 <code class="r"><span class="RktSym">fsm-match</span></code>。它读取有限状态机的数据表示和一个字符串。如果字符串中的字符序列使有限状态机从初始状态转换到终止状态，它就产生 <code class="r"><span class="RktVal">#true</span></code>。</p>
 <p>由于这个问题涉及生成递归函数的设计，我们提供必要的数据定义和一个数据示例：</p>
 <pre class="code"><span class="RktPn">(</span><span class="RktStxLink">define-struct</span> <span class="RktSym">transition</span> <span class="RktPn">[</span><span class="RktSym">current</span> <span class="RktSym">key</span> <span class="RktSym">next</span><span class="RktPn">]</span><span class="RktPn">)</span>
 <span class="RktPn">(</span><span class="RktStxLink">define-struct</span> <span class="RktSym">fsm</span> <span class="RktPn">[</span><span class="RktSym">initial</span> <span class="RktSym">transitions</span> <span class="RktSym">final</span><span class="RktPn">]</span><span class="RktPn">)</span>
@@ -1202,7 +1202,7 @@
 <pre class="code"><span class="RktCmt">; FSM String -&gt; Boolean</span>
 <span class="RktCmt">; does an-fsm recognize the given string</span>
 <span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktPn">(</span><span class="RktSym">fsm-match?</span> <span class="RktSym">an-fsm</span> <span class="RktSym">a-string</span><span class="RktPn">)</span>
-  <span class="RktSym">#false</span><span class="RktPn">)</span></pre>
+  <span class="RktVal">#false</span><span class="RktPn">)</span></pre>
 <p><strong>提示</strong>把必要的辅助函数设计为 <code class="r"><span class="RktSym">fsm-match?</span></code> 函数的局部函数。在此上下文中，将问题表示为一对参数：有限状态机的当前状态和剩余的 <code class="r"><span class="RktVal">1</span><span class="RktSym">String</span></code> 列表。</p>
 <figure class="fig">
 <pre class="code"><span class="RktCmt">; [List-of X] -&gt; [List-of [List-of X]]</span>
@@ -1272,7 +1272,7 @@
 <p><strong>练习</strong>479. 设计 <code class="r"><span class="RktSym">threatening?</span></code> 函数。它消耗两个 <code class="r"><span class="RktSym">QP</span></code>，并判断放置在两个相应方格上的皇后是否会互相威胁。</p>
 <p><strong>领域知识</strong>（1）研究图 <span class="figref">172</span>。图中的皇后威胁水平线、垂直线和对角线上的所有方格。反过来，这些线上任意方格上的皇后也会威胁到这只皇后。</p>
 <p>（2）将你的见解转化为将方格坐标相互关联的数学条件。例如，水平线上的所有方格具有相同的 y 坐标。类似地，一条对角线上的所有方格的坐标之和相同。那是哪条对角线？对于另一条对角线，两个坐标之差保持一致。这个想法描述的是哪条对角线？</p>
-<p><strong>提示</strong>一旦你弄清楚了领域知识，就制定一个涵盖水平线、垂直线和对角线的测试套件。别忘了包含一些参数，对于这些参数 <code class="r"><span class="RktSym">threatening?</span></code> 必须产生 <code class="r"><span class="RktSym">#false</span></code>。</p>
+<p><strong>提示</strong>一旦你弄清楚了领域知识，就制定一个涵盖水平线、垂直线和对角线的测试套件。别忘了包含一些参数，对于这些参数 <code class="r"><span class="RktSym">threatening?</span></code> 必须产生 <code class="r"><span class="RktVal">#false</span></code>。</p>
 <p><strong>练习</strong>480. 设计 <code class="r"><span class="RktSym">render-queens</span></code>。该函数消耗一个自然数 <code class="r"><span class="RktSym">n</span></code>、一个 <code class="r"><span class="RktSym">QP</span></code> 列表和一个 <code class="r"><span class="RktSym">Image</span></code>。它生成一个 <code class="r"><span class="RktSym">n</span></code> 乘 <code class="r"><span class="RktSym">n</span></code> 的棋盘图像，并将给定图像按照给定的 <code class="r"><span class="RktSym">QP</span></code> 放置。</p>
 <p>你可能希望在网上寻找一个国际象棋皇后的图像，或者用可用的图像函数创建一个简单的图像。</p>
 <p>至于 <em>Board</em> 的数据表示，我们将这一步推迟到我们知道算法如何实现该过程之后。这样做是数据抽象的又一个练习。事实上，<code class="r"><span class="RktSym">Board</span></code> 的数据定义甚至不必为了说明算法本身的签名而给出：</p>
@@ -1285,10 +1285,10 @@
          <span class="RktPn">(</span><span class="RktSym">make-posn</span> <span class="RktVal">2</span> <span class="RktVal">3</span><span class="RktPn">)</span> <span class="RktPn">(</span><span class="RktSym">make-posn</span> <span class="RktVal">3</span> <span class="RktVal">1</span><span class="RktPn">)</span><span class="RktPn">)</span><span class="RktPn">)</span>
 
 <span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktPn">(</span><span class="RktSym">n-queens</span> <span class="RktSym">n</span><span class="RktPn">)</span>
-  <span class="RktSym">#false</span><span class="RktPn">)</span></pre>
+  <span class="RktVal">#false</span><span class="RktPn">)</span></pre>
 <p>整个谜题是要在<em>n</em>乘<em>n</em>的棋盘上为<em>n</em>个皇后找到一种摆放方式。所以很明显，该算法只消耗一个自然数，并在解存在时产生<em>n</em>皇后摆放方式的一种表示。后者可以用一个 <code class="r"><span class="RktSym">QP</span></code> 的列表来表示，这就是为什么我们选择</p>
-<pre class="code"><span class="RktCmt">; [List-of QP] or #false</span></pre>
-<p>作为结果。自然，<code class="r"><span class="RktSym">#false</span></code> 表示找不到解。</p>
+<pre class="code"><span class="RktCmt">; [List-of QP] or </span><span class="RktVal">#false</span></pre>
+<p>作为结果。自然，<code class="r"><span class="RktVal">#false</span></code> 表示找不到解。</p>
 <p>下一步是开发示例并将它们表述为测试。我们知道，当给定 <code class="r"><span class="RktVal">2</span></code> 或 <code class="r"><span class="RktVal">3</span></code> 时，<code class="r"><span class="RktSym">n-queens</span></code> 必定失败。对于 <code class="r"><span class="RktVal">4</span></code>，在真实棋盘和四个相同皇后的情况下有两种解。图 <span class="figref">174</span> 展示了其中一种，在左边，另一种是：</p>
 <div class="center"><p><img alt="image" src="images/pict_236.png"/></p></div>
 <p>然而，就数据表示而言，有许多不同的方式来表示这两个图像。图 <span class="figref">175</span> 勾画了其中一些。请填上其余的。</p>
@@ -1329,9 +1329,9 @@
 <p>设计函数 <code class="r"><span class="RktSym">set=?</span></code>。它消耗两个列表，并判断它们是否包含相同的项——不管顺序如何。</p>
 <p><strong>练习</strong>482。关键思想是设计一个函数，在可能已经包含了一些皇后的棋盘上放置<em>n</em>个皇后：</p>
 <pre class="code"><span class="RktCmt">; Board N -&gt; [Maybe [List-of QP]]</span>
-<span class="RktCmt">; places n queens on board; otherwise, returns #false</span>
+<span class="RktCmt">; places n queens on board; otherwise, returns </span><span class="RktVal">#false</span>
 <span class="RktPn">(</span><span class="RktStxLink">define</span> <span class="RktPn">(</span><span class="RktSym">place-queens</span> <span class="RktSym">a-board</span> <span class="RktSym">n</span><span class="RktPn">)</span>
-  <span class="RktSym">#false</span><span class="RktPn">)</span></pre>
+  <span class="RktVal">#false</span><span class="RktPn">)</span></pre>
 <p>图 <span class="figref">175</span> 已经在 <code class="r"><span class="RktSym">n-queens</span></code> 的定义中引用了这个函数。</p>
 <p>设计 <code class="r"><span class="RktSym">place-queens</span></code> 算法。假设你拥有以下处理 <code class="r"><span class="RktSym">Board</span></code> 的函数：</p>
 <pre class="code"><span class="RktCmt">; N -&gt; Board</span>
